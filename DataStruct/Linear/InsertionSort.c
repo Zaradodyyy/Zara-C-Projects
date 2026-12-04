@@ -42,18 +42,19 @@ int main(){
     return 0;   
 }
 
+// exArr = [3,1,5,2,6]
 unsigned int* InsertionFunc(unsigned int* Arr, size_t sizeOfarr){
+    int Counter = 0;
 
     for(int i = 1; i < sizeOfarr; i++){
-        unsigned int insert = i;
-        unsigned int currentPosition = Arr[i];
-        for(int j = i-1; j<sizeOfarr; j++){
-            if(Arr[j]> currentPosition){
-                Arr[insert] = Arr[j];
-            Arr[j] = currentPosition; 
-            }
+        unsigned int OuterPosition = i;
+        unsigned int Key = Arr[i];
+        
+        for(int j= i-1; j>=0 && Arr[j]>Key; j--){
+            int PlaceHolder = Key; //Old Key
+            Key = Arr[j]; //New Key
+            Arr[j] = PlaceHolder;
         }
     }
-
     return Arr;
 }

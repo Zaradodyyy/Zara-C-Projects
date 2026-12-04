@@ -37,6 +37,14 @@ in lets say FTP(File Transfer Protocol) for instance. Lets also say that these f
 as Data Stream, and we are gonna wrap this container inside another container called TCP(Transmission Control Protocl)
 thats wraped with M.A.C just so the other machine will know what machine in a local Network. So with this data->FTP->
 TCP->Marked with M.A.C->Ethernet. This process is called encapsulation.
+
+    What is a socket?
+        In the UNIX OS a socket is just a file discpritor that the kernal handles. Which goes back to UNIX just being
+        Files. "Sockets communicate through reading/writing to the file descriptors." -Medium.com/K.MAhnafZamil. 
+        When using system call like socket() the kernal creates a file discriptor for the connection which by K.M Ahnaf Zamil
+        say you can call it "Socket Discriptor" to send()/write() and recv()/read() to the socket discriptor. 
+
+
                                         --Client/Server Architecture
 -The goal is to be able ask another server to send some files over to our server to read-
     REQUIRMENTS
@@ -59,4 +67,14 @@ TCP->Marked with M.A.C->Ethernet. This process is called encapsulation.
 {{
 
 
+}}
+
+{{
+    --Network Function--
+getaddrinfo()-Does DNS gathers ip and ports
+
+socket()- In a Unix OS, when calling with all arguments from struct you filled in with getaddrinfo() creates a file
+discriptor that does all the Network technical stuff. 
+
+bind()- Connects the FD to a port. All data being sent to the specified port will be 
 }}
