@@ -25,11 +25,9 @@ int main(){
 //Socket struct
     struct sockaddr_storage their_addr;
     struct sockaddr_in addr;
-    //Address
+
     addr.sin_addr.s_addr = INADDR_ANY;
-    //Address type
     addr.sin_family = AF_INET;
-    //port
     addr.sin_port = PORT;
     int SockFD;
 
